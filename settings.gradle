@@ -17,5 +17,5 @@ dependencyResolutionManagement {
     }
 }
 
-include ':app', ':BaseGameUtils'
+include ':app'
 

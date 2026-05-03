@@ -17,10 +17,10 @@ android {
 
     defaultConfig {
         applicationId 'be.javerage.cmee'
-        versionCode 202603
-        versionName 'API updates'
+        versionCode 202608
+        versionName 'Target android version update'
         minSdk = 23
-        targetSdk = 35
+        targetSdk = 37
         //multiDexEnabled true
     }
     buildTypes {
@@ -34,11 +34,12 @@ android {
             debuggable = rootProject.ext.releaseDebuggable
         }
     }
-    compileSdk = 35
+    compileSdk = 37
     namespace = 'be.javerage.cmee'
     buildFeatures {
         buildConfig = true
     }
+    buildToolsVersion '37.0.0'
 }
 
 dependencies {
