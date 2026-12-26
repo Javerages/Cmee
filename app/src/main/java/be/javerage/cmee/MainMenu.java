@@ -16,6 +16,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
@@ -143,11 +144,29 @@ public class MainMenu extends AppCompatActivity {
                     new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.VIBRATE, Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.INTERNET},
                     2);
         } else {
-            Intent intent = new Intent(this, Game.class);
-            //intent.putExtra(EXTRA_MESSAGE, message); Send extra data
-            startActivity(intent);
+            App globalVariable = (App) getApplicationContext();
+            if (GameStateStorage.hasOngoingGame(globalVariable.storage)) {
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.ongoing_game_title)
+                        .setMessage(R.string.ongoing_game_message)
+                        .setPositiveButton(R.string.ongoing_game_continue, (dialog, which) -> startGame(true))
+                        .setNegativeButton(R.string.ongoing_game_new_game, (dialog, which) -> {
+                            GameStateStorage.clearOngoingGame(globalVariable.storage);
+                            startGame(false);
+                        })
+                        .setNeutralButton(android.R.string.cancel, null)
+                        .show();
+            } else {
+                startGame(false);
+            }
         }
 
+    }
+
+    private void startGame(boolean continueGame) {
+        Intent intent = new Intent(this, Game.class);
+        intent.putExtra(Game.EXTRA_CONTINUE_GAME, continueGame);
+        startActivity(intent);
     }
 
     public void GoSettings(View view) {

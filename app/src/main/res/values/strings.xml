@@ -17,5 +17,9 @@
     <string name="allTime">All time</string>
     <string name="logged_in_as">Logged in as %1$s</string>
     <string name="score_format">Score: %1$d</string>
+    <string name="ongoing_game_title">Ongoing game</string>
+    <string name="ongoing_game_message">You still have an ongoing game. Do you want to continue it or start a new game?</string>
+    <string name="ongoing_game_continue">Continue</string>
+    <string name="ongoing_game_new_game">New game</string>
 
 </resources>

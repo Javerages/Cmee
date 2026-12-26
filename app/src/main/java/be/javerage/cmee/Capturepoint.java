@@ -30,6 +30,7 @@ public class Capturepoint extends Point{
     public LatLng GetDistanceTo () { return loc_; }
 
     public boolean Captured() { return captured; }
+    public boolean Skipped() { return skipped; }
 
     //*********************//
     // All extra functions://

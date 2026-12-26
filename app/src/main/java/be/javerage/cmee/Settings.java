@@ -39,7 +39,7 @@ public class Settings extends PreferenceActivity implements Preference.OnPrefere
      * shown on tablets.
      */
     private static final boolean ALWAYS_SIMPLE_PREFS = false;
-    /**
+    /*
      * A preference value change listener that updates the preference's summary
      * to reflect its new value.
      */
@@ -62,7 +62,6 @@ public class Settings extends PreferenceActivity implements Preference.OnPrefere
      */
     private static boolean isSimplePreferences(Context context) {
         return ALWAYS_SIMPLE_PREFS
-                || Build.VERSION.SDK_INT < Build.VERSION_CODES.HONEYCOMB
                 || !isXLargeTablet(context);
     }
 
@@ -82,12 +81,9 @@ public class Settings extends PreferenceActivity implements Preference.OnPrefere
     /**
      * Set up the {@link ActionBar}, if the API is available.
      */
-    @TargetApi(Build.VERSION_CODES.HONEYCOMB)
     private void setupActionBar() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) {
             // Show the Up button in the action bar.
             //getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
     }
 
     @Override
@@ -188,7 +184,6 @@ public class Settings extends PreferenceActivity implements Preference.OnPrefere
      * {@inheritDoc}
      */
     @Override
-    @TargetApi(Build.VERSION_CODES.HONEYCOMB)
     public void onBuildHeaders(List<Header> target) {
         if (!isSimplePreferences(this)) {
             loadHeadersFromResource(R.xml.pref_headers, target);
@@ -250,7 +245,6 @@ public class Settings extends PreferenceActivity implements Preference.OnPrefere
      * This fragment shows general preferences only. It is used when the
      * activity is showing a two-pane settings UI.
      */
-    @TargetApi(Build.VERSION_CODES.HONEYCOMB)
     public static class GeneralPreferenceFragment extends PreferenceFragment implements Preference.OnPreferenceChangeListener {
         @Override
         public void onCreate(Bundle savedInstanceState) {

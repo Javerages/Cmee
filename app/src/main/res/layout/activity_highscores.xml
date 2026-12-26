@@ -7,17 +7,19 @@
     tools:context="be.javerage.cmee.Highscores"
     tools:ignore="MergeRootFrame" >
 
-    <fragment
+    <androidx.fragment.app.FragmentContainerView
         android:id="@+id/Highscores"
         android:name="be.javerage.cmee.Highscores$PlaceholderFragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@+id/adFragment" />
+        android:layout_above="@+id/adFragment"
+        tools:layout="@layout/fragment_highscores" />
 
-    <fragment
+    <androidx.fragment.app.FragmentContainerView
         android:id="@+id/adFragment"
         android:name="be.javerage.cmee.MainMenu$AdFragment"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true" />
+        android:layout_alignParentBottom="true"
+        tools:layout="@layout/fragment_ads" />
 </RelativeLayout>

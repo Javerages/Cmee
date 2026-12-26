@@ -9,6 +9,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
@@ -18,7 +20,6 @@ import com.google.android.gms.games.AchievementsClient;
 import com.google.android.gms.games.LeaderboardsClient;
 import com.google.android.gms.games.PlayGames;
 
-import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -30,6 +31,11 @@ public class Highscores extends AppCompatActivity {
     private LeaderboardsClient mLeaderboardsClient;
     private final ExecutorService mExecutorService = Executors.newSingleThreadExecutor();
     private String mUploadReply = "No connection";
+
+    private final ActivityResultLauncher<Intent> mPlayGamesLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                // Handle result if needed
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,7 +71,7 @@ public class Highscores extends AppCompatActivity {
 
         if (id == R.id.action_Chieves) {
             mAchievementsClient.getAchievementsIntent()
-                    .addOnSuccessListener(intent -> startActivityForResult(intent, 1));
+                    .addOnSuccessListener(mPlayGamesLauncher::launch);
         }
 
         return super.onOptionsItemSelected(item);
@@ -73,17 +79,17 @@ public class Highscores extends AppCompatActivity {
 
     public void GoDaily(View view) {
         mLeaderboardsClient.getLeaderboardIntent(this.getString(R.string.leaderboard_daily_highscores))
-                .addOnSuccessListener(intent -> startActivityForResult(intent, 1));
+                .addOnSuccessListener(mPlayGamesLauncher::launch);
     }
 
     public void GoWeekly(View view) {
         mLeaderboardsClient.getLeaderboardIntent(this.getString(R.string.leaderboard_weekly_highscores))
-                .addOnSuccessListener(intent -> startActivityForResult(intent, 2));
+                .addOnSuccessListener(mPlayGamesLauncher::launch);
     }
 
     public void GoAll(View view) {
         mLeaderboardsClient.getLeaderboardIntent(this.getString(R.string.leaderboard_all_time_highscores))
-                .addOnSuccessListener(intent -> startActivityForResult(intent, 3));
+                .addOnSuccessListener(mPlayGamesLauncher::launch);
     }
 
     @Override

@@ -17,8 +17,8 @@ android {
 
     defaultConfig {
         applicationId 'be.javerage.cmee'
-        versionCode 202608
-        versionName 'Target android version update'
+        versionCode 202612
+        versionName 'Games SDK upgrade'
         minSdk = 23
         targetSdk = 37
         //multiDexEnabled true
@@ -30,6 +30,7 @@ android {
         release {
             manifestPlaceholders = [mapsApiKey: localProperties.getProperty("MAPS_API_KEY") ?: ""]
             minifyEnabled true
+            shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             debuggable = rootProject.ext.releaseDebuggable
         }
