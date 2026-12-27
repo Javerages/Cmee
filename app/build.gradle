@@ -19,7 +19,7 @@ android {
         applicationId 'be.javerage.cmee'
         versionCode 202612
         versionName 'Games SDK upgrade'
-        minSdk = 23
+        minSdk = 25
         targetSdk = 37
         //multiDexEnabled true
     }
