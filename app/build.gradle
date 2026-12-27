@@ -17,8 +17,8 @@ android {
 
     defaultConfig {
         applicationId 'be.javerage.cmee'
-        versionCode 202612
-        versionName 'Games SDK upgrade'
+        versionCode 202613
+        versionName 'MorePrivacy'
         minSdk = 25
         targetSdk = 37
         //multiDexEnabled true
@@ -41,6 +41,7 @@ android {
         buildConfig = true
     }
     buildToolsVersion '37.0.0'
+    compileSdkMinor = 2
 }
 
 dependencies {
